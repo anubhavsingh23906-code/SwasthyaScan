@@ -1,11 +1,19 @@
-# Chest X-ray Pneumonia Detection & Explainability
+# SwasthyaScan 🩺
 
-A deep-learning research project that classifies chest X-ray images into **NORMAL** and **PNEUMONIA** categories using a custom Convolutional Neural Network (CNN) built with PyTorch.
+### Explainable Chest X-ray Pneumonia Detection & Robustness Analysis
 
-Beyond classification, this project investigates model behavior through **Grad-CAM explainability, preprocessing sensitivity, marker-region interventions, and corner suppression experiments**.
+**SwasthyaScan** is a deep-learning research project focused on chest X-ray image classification using a custom Convolutional Neural Network (CNN) implemented in PyTorch.
+
+The model classifies chest X-ray images into two categories:
+
+- NORMAL
+- PNEUMONIA
+
+Beyond classification, SwasthyaScan explores model explainability, image preprocessing sensitivity, potential shortcut learning, and generalization through controlled experiments.
+
+The project combines deep learning with experimental analysis to better understand how CNN-based models interpret medical images.
 
 > **Disclaimer:** This is an educational research prototype, not a clinically validated diagnostic system. It must not be used for medical diagnosis or treatment decisions.
-
 ## Project Overview
 
 The objective is not only to train a CNN, but also to investigate how its predictions behave under different evaluation conditions and controlled image modifications.
