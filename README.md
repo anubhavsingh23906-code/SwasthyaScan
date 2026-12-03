@@ -3,11 +3,10 @@
 ### Explainable Chest X-ray Pneumonia Detection & Robustness Analysis
 
 <p align="center">
-  <img src="assets/swasthyascan-banner.png"
+  <img src="assets/Futuristic%20AI%20Chest%20X-ray%20Interface.png"
        alt="SwasthyaScan - AI-powered Chest X-ray Research"
        width="100%">
 </p>
-
 <p align="center">
   <b>Scanning Images. Exploring Intelligence. Advancing Healthcare.</b>
 </p>
