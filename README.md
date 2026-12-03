@@ -1,15 +1,16 @@
-# 🩺 SwasthyaScan
+# SwasthyaScan
+
 ### Explainable Chest X-ray Pneumonia Detection & Robustness Analysis
 
 <p align="center">
-  <img src="assets/swasthyascan-banner.png" alt="SwasthyaScan - AI-powered Chest X-ray Research" width="100%">
+  <img src="assets/swasthyascan-banner.png"
+       alt="SwasthyaScan - AI-powered Chest X-ray Research"
+       width="100%">
 </p>
 
 <p align="center">
   <b>Scanning Images. Exploring Intelligence. Advancing Healthcare.</b>
 </p>
-
----
 
 ## 📌 About the Project
 
