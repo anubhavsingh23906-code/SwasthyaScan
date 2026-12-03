@@ -11,7 +11,6 @@
 <p align="center">
   <b>Scanning Images. Exploring Intelligence. Advancing Healthcare.</b>
 </p>
-
 ## 📌 About the Project
 
 **SwasthyaScan** is a deep-learning research project focused on chest X-ray image classification using a custom Convolutional Neural Network (CNN) implemented with PyTorch.
