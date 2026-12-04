@@ -257,6 +257,37 @@ swasthya-scan/
 
 ## 🚀 Getting Started
 
+### Run the Frontend
+
+The React/Vite dashboard lives in `frontend/`. During local development, Vite
+proxies API requests to the deployed backend to avoid browser CORS restrictions.
+From the repository root:
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
+
+Open the local URL printed by Vite (usually `http://localhost:5173`). Set
+`VITE_API_BASE_URL` in `frontend/.env` to use a different API URL; direct browser
+requests to a different origin require that API to allow the frontend origin.
+For a production frontend hosted on a different origin, set the API's
+`CORS_ORIGINS` environment variable to a comma-separated list containing that
+frontend origin (for example, `https://your-frontend.example`); local Vite
+origins are allowed by default. The API upload endpoint accepts JPEG, PNG,
+WEBP, and BMP images up to 10 MB.
+
+```powershell
+npm run build
+npm run preview
+```
+
+Uploaded images are sent to the API for inference and are not saved by this
+frontend. The research prototype is not clinically validated and must not be
+used for diagnosis or treatment decisions.
+
 ### 1. Clone the Repository
 
 ```bash
