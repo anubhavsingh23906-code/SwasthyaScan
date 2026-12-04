@@ -1,0 +1,15 @@
+
+.git
+.venv
+.venv-1
+venv
+__pycache__
+.ipynb_checkpoints
+*.pyc
+*.ipynb
+data/
+notebooks/
+reports/
+results/
+*.csv
+Untitled_backup.ipynb
