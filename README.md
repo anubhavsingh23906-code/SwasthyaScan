@@ -7,12 +7,31 @@
        alt="SwasthyaScan - AI-powered Chest X-ray Research"
        width="100%">
 </p>
+
 <p align="center">
   <b>Scanning Images. Exploring Intelligence. Advancing Healthcare.</b>
 </p>
+
+<p align="center">
+  <a href="https://swasthyascan-frontend.onrender.com/">🌐 Live Demo</a> ·
+  <a href="https://swasthyascan-7kgi.onrender.com/docs">📡 API Documentation</a> ·
+  <a href="https://github.com/anubhavsingh23906-code/SwasthyaScan">💻 GitHub Repository</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?logo=pytorch" alt="PyTorch">
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi" alt="FastAPI">
+  <img src="https://img.shields.io/badge/React-Frontend-61dafb?logo=react" alt="React">
+  <img src="https://img.shields.io/badge/TypeScript-Frontend-3178c6?logo=typescript" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Deployment-Render-46a758" alt="Render">
+</p>
+
+---
+
 ## 📌 About the Project
 
-**SwasthyaScan** is a deep-learning research project focused on chest X-ray image classification using a custom Convolutional Neural Network (CNN) implemented with PyTorch.
+**SwasthyaScan** is an end-to-end deep-learning research project focused on chest X-ray image classification using a custom Convolutional Neural Network (CNN) implemented with PyTorch.
 
 The model classifies chest X-ray images into two categories:
 
@@ -23,7 +42,18 @@ Beyond classification, SwasthyaScan investigates model behavior through explaina
 
 The objective is not simply to build a model that makes predictions, but to investigate how those predictions are generated and how reliably the model generalizes to unseen data.
 
-> **Disclaimer:** SwasthyaScan is an educational research prototype, not a clinically validated diagnostic system. It must not be used for medical diagnosis or treatment decisions.
+### 🌐 Live Application
+
+The project includes a deployed web application with a React frontend and FastAPI inference backend.
+
+- **Live frontend:** https://swasthyascan-frontend.onrender.com/
+- **Backend API:** https://swasthyascan-7kgi.onrender.com/
+- **API documentation:** https://swasthyascan-7kgi.onrender.com/docs
+- **Health check:** https://swasthyascan-7kgi.onrender.com/health
+
+> **Medical disclaimer:** SwasthyaScan is an educational research prototype, not a clinically validated diagnostic system. It must not be used for medical diagnosis or treatment decisions.
+
+---
 
 ## 🎯 Project Objectives
 
@@ -33,6 +63,9 @@ The objective is not simply to build a model that makes predictions, but to inve
 - Explore potential image-related shortcuts and biases.
 - Evaluate the effects of controlled image modifications.
 - Investigate the validation-to-test generalization gap.
+- Deploy the trained model through a web-based inference application.
+
+---
 
 ## ✨ Key Highlights
 
@@ -43,7 +76,12 @@ The objective is not simply to build a model that makes predictions, but to inve
 - Marker-region sensitivity experiments using controlled image modifications.
 - Corner suppression fine-tuning experiments.
 - Validation-to-test performance gap analysis.
-- Experimental investigation of potential image-related biases.
+- FastAPI backend for image inference.
+- React and TypeScript frontend with image upload and prediction results.
+- Docker-based backend deployment.
+- Live application hosted on Render.
+
+---
 
 ## 🛠️ Tech Stack
 
@@ -56,7 +94,16 @@ The objective is not simply to build a model that makes predictions, but to inve
 | Machine Learning | scikit-learn |
 | Visualization | Matplotlib |
 | Explainability | Grad-CAM |
+| Backend | FastAPI |
+| Frontend | React, TypeScript |
+| Styling | Tailwind CSS |
+| Build Tool | Vite |
+| API Communication | REST API |
+| Containerization | Docker |
+| Deployment | Render |
 | Development Environment | Jupyter Notebook |
+
+---
 
 ## 📂 Dataset
 
@@ -71,7 +118,7 @@ The project uses a chest X-ray dataset containing two classes:
 
 | Dataset Portion | Images |
 |---|---:|
-| Training source | 5,216 |
+| Original training source | 5,216 |
 | Training split | 4,172 |
 | Validation split | 1,044 |
 | Official test set | 624 |
@@ -84,7 +131,9 @@ The official test set contains:
 - NORMAL: 234 images
 - PNEUMONIA: 390 images
 
-**Note:** Dataset files are not included in this repository. Users must obtain the dataset separately and prepare the expected directory structure before running the notebook.
+**Note:** Dataset files are not included in this repository. Users must obtain the dataset separately and prepare the expected directory structure before running the research notebook.
+
+---
 
 ## 🧠 Model Architecture
 
@@ -107,6 +156,14 @@ The model uses:
 `BCEWithLogitsLoss`
 
 This combines sigmoid activation and binary cross-entropy loss in a numerically stable implementation.
+
+### Preprocessing
+
+The model processes grayscale chest X-ray images at 224 × 224 resolution.
+
+The preprocessing pipeline uses aspect-ratio-preserving resizing and padding to prepare images for model inference.
+
+---
 
 ## 📊 Evaluation Results
 
@@ -133,6 +190,8 @@ The substantial validation-to-test accuracy gap highlights the importance of inv
 **Evaluation caveat:** The official test set was used repeatedly during exploratory analysis. Therefore, these results should not be interpreted as an untouched, independent final evaluation.
 
 Classification threshold selection should be based on validation data rather than optimized against the test set.
+
+---
 
 ## 🔬 Explainability & Research Experiments
 
@@ -220,47 +279,157 @@ The analysis highlights:
 
 This analysis reinforces the importance of independent evaluation when developing machine learning models for medical imaging research.
 
+---
+
+## 🖥️ Web Application
+
+SwasthyaScan includes a web interface for interacting with the deployed model.
+
+### Frontend Features
+
+- Upload chest X-ray images.
+- Preview the selected image.
+- Send images to the prediction API.
+- Display the predicted class.
+- Display pneumonia probability.
+- Show API health status.
+- Present research and medical-use disclaimers.
+
+### Backend Features
+
+The FastAPI backend provides:
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/` | GET | Backend root |
+| `/health` | GET | API and model health status |
+| `/predict` | POST | Predict from an uploaded image |
+| `/docs` | GET | Interactive API documentation |
+
+The prediction endpoint accepts an uploaded image using the form field `file`.
+
+Supported image formats:
+
+- JPEG
+- PNG
+- WEBP
+- BMP
+
+Maximum upload size: **10 MB**
+
+### Example Prediction Response
+
+```json
+{
+  "predicted_label": "PNEUMONIA",
+  "pneumonia_probability": 0.9983,
+  "threshold": 0.3,
+  "model": "ChestXrayCNN",
+  "disclaimer": "Research prototype only. This result is not a medical diagnosis."
+}
+```
+
+The displayed probability is a model output, not a calibrated clinical risk estimate.
+
+### Application Architecture
+
+```text
+              User
+               |
+               v
+       React + TypeScript
+          Frontend
+               |
+               | HTTP Request
+               v
+          FastAPI
+           Backend
+               |
+               v
+       Image Preprocessing
+               |
+               v
+       PyTorch CNN Model
+               |
+               v
+        Model Prediction
+               |
+               v
+       JSON API Response
+               |
+               v
+       Frontend Results
+```
+
+### Deployment
+
+| Component | Technology | Hosting |
+|---|---|---|
+| Frontend | React + Vite | Render Static Site |
+| Backend | FastAPI + PyTorch | Render Docker Service |
+| Model | Custom PyTorch CNN | Loaded by backend |
+
+The frontend communicates with the deployed backend through HTTP requests. The backend loads the trained model and performs inference on the uploaded image.
+
+---
+
 ## 📁 Repository Structure
 
 ```text
-swasthya-scan/
+SwasthyaScan/
 │
 ├── app/
+│   └── main.py
 │
 ├── assets/
-│   └── swasthyascan-banner.png
+│   └── Futuristic AI Chest X-ray Interface.png
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.ts
+│   └── .env.example
 │
 ├── data/
 │
 ├── models/
-│   └── corner_suppression_experiment/
-│       └── final_plots/
+│   └── best_chest_xray_cnn_random_padding.pth
 │
 ├── notebooks/
 │
 ├── reports/
 │   ├── figures/
 │   └── gradcam_visualizations/
-│       └── marker_inspection/
 │
 ├── results/
 │
-├── src/
-│
 ├── chest_xray_pneumonia_analysis.ipynb
 ├── requirements.txt
+├── Dockerfile
 ├── README.md
 └── .gitignore
 ```
 
-**Note:** Dataset files, virtual environments, and model checkpoint binaries are excluded through `.gitignore`.
+**Note:** This is a high-level representation of the project structure. Dataset files, virtual environments, and large model checkpoint binaries may be excluded from the repository.
+
+---
 
 ## 🚀 Getting Started
 
-### Run the Frontend
+### 1. Clone the Repository
 
-The React/Vite dashboard lives in `frontend/`. During local development, Vite
-proxies API requests to the deployed backend to avoid browser CORS restrictions.
+```bash
+git clone https://github.com/anubhavsingh23906-code/SwasthyaScan.git
+
+cd SwasthyaScan
+```
+
+### 2. Run the Frontend
+
+The React/Vite dashboard lives in the `frontend/` directory.
+
 From the repository root:
 
 ```powershell
@@ -270,53 +439,48 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`). Set
-`VITE_API_BASE_URL` in `frontend/.env` to use a different API URL; direct browser
-requests to a different origin require that API to allow the frontend origin.
-For a production frontend hosted on a different origin, set the API's
-`CORS_ORIGINS` environment variable to a comma-separated list containing that
-frontend origin (for example, `https://your-frontend.example`); local Vite
-origins are allowed by default. The API upload endpoint accepts JPEG, PNG,
-WEBP, and BMP images up to 10 MB.
+Open the local URL printed by Vite, usually:
+
+`http://localhost:5173`
+
+During local development, Vite proxies API requests to the configured backend.
+
+To build and preview the production frontend:
 
 ```powershell
 npm run build
 npm run preview
 ```
 
-Uploaded images are sent to the API for inference and are not saved by this
-frontend. The research prototype is not clinically validated and must not be
-used for diagnosis or treatment decisions.
+For a production frontend hosted on a different origin, configure the backend's `CORS_ORIGINS` environment variable to include the frontend URL.
 
-### 1. Clone the Repository
+### 3. Set Up the Python Environment
 
-```bash
-git clone https://github.com/anubhavsingh23906-code/swasthya-scan.git
+Return to the repository root:
 
-cd swasthya-scan
+```powershell
+cd ..
 ```
 
-### 2. Create a Virtual Environment
+Create a virtual environment:
 
-For Windows:
-
-```bash
+```powershell
 python -m venv venv
 ```
 
-Activate the environment:
+Activate it:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Dependencies
+### 4. Install Python Dependencies
 
-```bash
+```powershell
 pip install -r requirements.txt
 ```
 
-### 4. Prepare the Dataset
+### 5. Prepare the Dataset
 
 Obtain the chest X-ray dataset separately.
 
@@ -324,15 +488,17 @@ Place the dataset in the expected directory structure used by the notebook and p
 
 Dataset files are not distributed with this repository.
 
-### 5. Explore the Analysis
+### 6. Explore the Research Notebook
 
-Open the Jupyter Notebook:
+Open Jupyter Notebook:
 
-```bash
+```powershell
 jupyter notebook chest_xray_pneumonia_analysis.ipynb
 ```
 
 Run the notebook cells in order after preparing the dataset and environment.
+
+---
 
 ## ⚠️ Limitations and Future Work
 
@@ -348,6 +514,10 @@ Potential future improvements include:
 - Improving class-wise evaluation and error analysis.
 - Validating explainability observations using more rigorous methods.
 - Exploring additional model architectures and robustness techniques.
+- Improving inference speed and deployment reliability.
+- Conducting more comprehensive robustness testing.
+
+---
 
 ## 🎓 Research Philosophy
 
@@ -361,8 +531,11 @@ This project explores questions such as:
 - How sensitive is the model to non-medical image modifications?
 - Does preprocessing influence model behavior?
 - How well does validation performance generalize to unseen test data?
+- Can controlled experiments reveal potential weaknesses in a model?
 
 These experiments are exploratory and aim to encourage more transparent and reliable medical imaging research.
+
+---
 
 ## 👨‍💻 Author
 
@@ -372,7 +545,7 @@ B.Tech – Computer Science and Engineering
 
 GitHub: [@anubhavsingh23906-code](https://github.com/anubhavsingh23906-code)
 
-Project: [SwasthyaScan](https://github.com/anubhavsingh23906-code/swasthya-scan)
+Project: [SwasthyaScan](https://github.com/anubhavsingh23906-code/SwasthyaScan)
 
 ---
 
@@ -384,4 +557,6 @@ Project: [SwasthyaScan](https://github.com/anubhavsingh23906-code/swasthya-scan)
   Made with ❤️ and PyTorch
 </p>
 
-**For educational and research purposes only. Not intended for clinical use.**
+<p align="center">
+  <b>For educational and research purposes only. Not intended for clinical use.</b>
+</p>
